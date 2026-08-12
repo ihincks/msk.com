@@ -9,6 +9,9 @@ url: https://www.miriamstewart-kroeker.com
 # Where the CONTACT page's email link points.
 email: REPLACE_ME@example.com
 
+# Track or playlist shown on the WATCH & LISTEN page. Remove to hide the player.
+soundcloud: https://soundcloud.com/miriamskcello/sets/brahms-piano-trio-no-2-in-c
+
 # Dates in _data/events.yml are interpreted in this timezone.
 timezone: America/Toronto
 

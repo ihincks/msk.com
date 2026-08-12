@@ -26,16 +26,16 @@ description: Recordings by cellist Miriam Stewart-Kroeker and the Andromeda Trio
   </figure>
 
   {%- comment -%}
-    TODO: the original page embedded a SoundCloud player here. Wix stores the
-    track URL in its own database rather than in the page source, so it could
-    not be recovered by copying the page. Paste the track or playlist URL into
-    "soundcloud" in _config.yml (or delete this block) and the player appears.
+    Set "soundcloud" in _config.yml to a track or playlist URL, or remove it to
+    hide the player. 300px is tall enough to list the four movements; a single
+    track only needs about 166px.
   {%- endcomment -%}
   {%- if site.soundcloud %}
   <div class="embed">
-    <iframe height="166" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
-            title="SoundCloud player"
-            src="https://w.soundcloud.com/player/?url={{ site.soundcloud | url_encode }}&amp;color=%234c8c99&amp;inverse=true&amp;auto_play=false&amp;show_user=true"></iframe>
+    <iframe height="300" scrolling="no" frameborder="no" loading="lazy"
+            allow="autoplay; encrypted-media"
+            title="Brahms Piano Trio No.2 in C major, Op.87"
+            src="https://w.soundcloud.com/player/?url={{ site.soundcloud | url_encode }}&amp;color=%234c8c99&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_teaser=false&amp;show_user=true"></iframe>
   </div>
   {%- endif %}
 </div>
