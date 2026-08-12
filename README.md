@@ -43,6 +43,10 @@ Concerts move themselves from **Upcoming** to **Past performances** once their
 date passes, so nothing breaks if you don't get around to tidying up. Delete old
 entries whenever you feel like it.
 
+Each upcoming concert also gets an **Add to calendar** button, and the whole
+season is published as a calendar feed at `/concerts.ics`. Both come from
+`events.yml` automatically — there's nothing extra to update.
+
 ### If something goes wrong
 
 If the indentation or the date format is off, GitHub emails you and the
@@ -64,6 +68,21 @@ search engines show — live in `_config.yml`.
 
 Images are in `assets/img/`. They're already sized for the web; the untouched
 camera originals are not in this repository, so keep those somewhere safe.
+
+The site icon is `favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png`
+as fallbacks for older browsers and iOS home screens. It's a plain letter M —
+worth replacing if you ever have a proper mark drawn.
+
+Fonts are self-hosted in `assets/fonts/` rather than loaded from Google, so the
+site has no third-party dependencies at all. `assets/css/fonts.css` is generated,
+not hand-written — regenerate it with:
+
+```sh
+python3 tools/fetch_fonts.py .
+```
+
+Only the `latin` and `latin-ext` character sets are shipped. `latin-ext` isn't
+optional: it's what carries the ř in "Dvořák".
 
 ## Local preview (optional)
 
@@ -88,6 +107,16 @@ Because a static site can sit untouched for weeks, `assets/js/calendar.js` then
 re-checks each concert against the visitor's own clock and moves anything that
 has finished since the last build. It's a correction, not the thing that makes
 the concerts appear.
+
+`concerts.ics` is generated from the same data and is the single source of truth
+for calendar exports — the per-concert **Add to calendar** buttons pull one event
+back out of that file rather than rebuilding the calendar format in JavaScript,
+so the escaping and timezone rules exist in exactly one place.
+
+The page also emits schema.org `MusicEvent` data for each upcoming concert, which
+is what lets Google show your dates and venues directly in search results.
+Concerts with no venue yet are left out of it, since that data requires a real
+location.
 
 ## Hosting
 

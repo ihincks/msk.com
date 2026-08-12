@@ -1,0 +1,4 @@
+# RFC 5545 requires CRLF line endings in iCalendar files, and the template's
+# literal lines pass straight through Jekyll into the published feed. Without
+# this, git would normalise them to LF on checkout.
+*.ics text eol=crlf

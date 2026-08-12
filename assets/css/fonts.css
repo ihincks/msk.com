@@ -1,6 +1,5 @@
 /* Self-hosted webfonts. Generated -- do not hand-edit.
- * Rebuild with: python3 fetch_fonts.py <site-root>
- * (script kept alongside the scrape notes, see README)
+ * Rebuild with: python3 tools/fetch_fonts.py .
  *
  * Only the latin and latin-ext subsets are shipped. latin-ext is NOT
  * optional: it carries U+0159 (the r-hacek in Dvorak), which appears in

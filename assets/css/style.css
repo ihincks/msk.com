@@ -221,20 +221,40 @@ h2 {
   white-space: pre-line;
   max-width: var(--measure);
 }
-.event-tickets { margin: 0.8rem 0 0; }
-.event-tickets a {
+.event-actions {
+  margin: 0.8rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* Collapse the row when nothing in it is visible -- i.e. no ticket link, and
+   the "Add to calendar" button still hidden because JavaScript hasn't run.
+   Otherwise it leaves a blank gap under those events. */
+.event-actions:not(:has(> :not([hidden]))) { display: none; }
+
+.button {
   display: inline-block;
   border: 1px solid var(--accent);
+  background: none;
+  color: var(--accent-bright);
   padding: 0.35rem 1rem;
+  font: inherit;
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  cursor: pointer;
 }
-.event-tickets a:hover,
-.event-tickets a:focus-visible {
+.button:hover,
+.button:focus-visible {
   background: var(--accent);
   color: var(--fg);
+}
+.button[disabled] { opacity: 0.5; cursor: default; }
+
+.calendar-feed {
+  margin: -0.5rem 0 2rem;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 40rem) {

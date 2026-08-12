@@ -1,5 +1,6 @@
 {%- assign e = include.event -%}
-<li class="event" data-when="{{ e.when | date: '%Y-%m-%dT%H:%M:%S%:z' }}">
+<li class="event" data-when="{{ e.when | date: '%Y-%m-%dT%H:%M:%S%:z' }}"
+    data-uid="{{ e.title | slugify }}-{{ e.when | date: '%Y%m%dT%H%M%S' }}@miriamstewart-kroeker.com">
   <div class="event-when">
     <time datetime="{{ e.when | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ e.when | date: "%a, %b %-d, %Y" }}</time>
     <span class="event-time">{{ e.when | date: "%-I:%M %p" }}</span>
@@ -17,8 +18,17 @@
     {%- if e.details %}
     <p class="event-details">{{ e.details | strip }}</p>
     {%- endif %}
-    {%- if e.tickets %}
-    <p class="event-tickets"><a href="{{ e.tickets }}" rel="noopener">Tickets</a></p>
-    {%- endif %}
+    <p class="event-actions">
+      {%- if e.tickets %}
+      <a class="button" href="{{ e.tickets }}" rel="noopener">Tickets</a>
+      {%- endif %}
+      {%- comment -%}
+        Revealed by assets/js/calendar.js, which builds the download from
+        /concerts.ics. Hidden by default because it cannot work without
+        JavaScript -- the whole-season feed linked at the top of the page is the
+        fallback for that case.
+      {%- endcomment -%}
+      <button type="button" class="button add-to-calendar" hidden>Add to calendar</button>
+    </p>
   </div>
 </li>

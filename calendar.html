@@ -19,6 +19,9 @@ description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeke
 
 <section class="calendar-section" id="upcoming" {% if upcoming.size == 0 %}hidden{% endif %}>
   <h2>Upcoming</h2>
+  <p class="calendar-feed">
+    <a href="{{ '/concerts.ics' | relative_url }}">Add all upcoming concerts to your calendar</a>
+  </p>
   <ul class="event-list">
     {%- for e in upcoming %}
     {%- include event.html event=e %}
@@ -39,5 +42,7 @@ description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeke
     {%- endfor %}
   </ul>
 </details>
+
+{%- include event-schema.html events=upcoming %}
 
 <script src="{{ '/assets/js/calendar.js' | relative_url }}"></script>

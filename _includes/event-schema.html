@@ -1,0 +1,54 @@
+{%- comment -%}
+  schema.org MusicEvent data for the upcoming concerts, so search engines can
+  show dates and venues as rich results. Driven by the same _data/events.yml as
+  the visible listings, so there is nothing extra to keep in step.
+
+  Every interpolated value goes through `jsonify`, which emits a complete quoted
+  and escaped JSON string -- that is what keeps apostrophes in titles and the
+  newlines in `details` from breaking the document.
+
+  Concerts with no venue are skipped: schema.org requires a real `location`, and
+  a placeholder would be worse than an absent entry.
+{%- endcomment -%}
+{%- assign listed = include.events | where_exp: "e", "e.venue" -%}
+{%- if listed.size > 0 -%}
+<script type="application/ld+json">
+[
+  {%- for e in listed %}
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": {{ e.title | jsonify }},
+    "startDate": {{ e.when | date: "%Y-%m-%dT%H:%M:%S%:z" | jsonify }},
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "url": {{ page.url | absolute_url | jsonify }},
+    {%- if e.details %}
+    "description": {{ e.details | strip | jsonify }},
+    {%- endif %}
+    "location": {
+      "@type": "Place",
+      "name": {{ e.venue | jsonify }}
+      {%- if e.address -%}
+      ,
+      "address": {{ e.address | jsonify }}
+      {%- endif %}
+    },
+    "performer": {
+      "@type": "Person",
+      "name": {{ site.title | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }}
+    }
+    {%- if e.tickets -%}
+    ,
+    "offers": {
+      "@type": "Offer",
+      "url": {{ e.tickets | jsonify }},
+      "availability": "https://schema.org/InStock"
+    }
+    {%- endif %}
+  }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+]
+</script>
+{%- endif -%}
