@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Miriam Stewart-Kroeker</title>
+  <!-- The M is drawn as a path rather than text: favicons cannot load webfonts,
+       and a path renders identically everywhere. -->
+  <rect width="64" height="64" fill="#000000"/>
+  <path d="M14 50 V16 L32 41 L50 16 V50"
+        fill="none" stroke="#ffffff" stroke-width="6"
+        stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

@@ -115,6 +115,14 @@ main {
   padding: 3rem 1.25rem 4rem;
 }
 
+/* Opt-in per page via `centered: true` in front matter. Used on the pages with
+   little content, where left-aligned text under the centred banner looks
+   lopsided. The calendar and bio stay left-aligned. */
+main.centered { text-align: center; }
+main.centered figure,
+main.centered .embed,
+main.centered p { margin-inline: auto; }
+
 h2 {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 300;

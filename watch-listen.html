@@ -2,6 +2,7 @@
 layout: default
 title: Watch & Listen
 permalink: /watch-listen/
+centered: true
 description: Recordings by cellist Miriam Stewart-Kroeker and the Andromeda Trio.
 ---
 
@@ -27,15 +28,16 @@ description: Recordings by cellist Miriam Stewart-Kroeker and the Andromeda Trio
 
   {%- comment -%}
     Set "soundcloud" in _config.yml to a track or playlist URL, or remove it to
-    hide the player. 300px is tall enough to list the four movements; a single
-    track only needs about 166px.
+    hide the player. `visual=true` is SoundCloud's dark artwork-backed player,
+    which suits a black page; the plain player is a white card. 450px is the
+    height SoundCloud itself recommends for this playlist.
   {%- endcomment -%}
   {%- if site.soundcloud %}
   <div class="embed">
-    <iframe height="300" scrolling="no" frameborder="no" loading="lazy"
+    <iframe height="450" scrolling="no" frameborder="no" loading="lazy"
             allow="autoplay; encrypted-media"
             title="Brahms Piano Trio No.2 in C major, Op.87"
-            src="https://w.soundcloud.com/player/?url={{ site.soundcloud | url_encode }}&amp;color=%234c8c99&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_teaser=false&amp;show_user=true"></iframe>
+            src="https://w.soundcloud.com/player/?url={{ site.soundcloud | url_encode }}&amp;color=%234c8c99&amp;visual=true&amp;show_artwork=true&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_teaser=false"></iframe>
   </div>
   {%- endif %}
 </div>
