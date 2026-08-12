@@ -1,0 +1,41 @@
+---
+layout: default
+title: Watch & Listen
+permalink: /watch-listen/
+description: Recordings by cellist Miriam Stewart-Kroeker and the Andromeda Trio.
+---
+
+<div class="media-block">
+  <p class="lead">
+    <a href="https://www.andromedatrio.com/listen" target="_blank" rel="noopener">Listen to recordings of Andromeda Trio</a>
+  </p>
+</div>
+
+<div class="media-block">
+  <figure>
+    <img src="{{ '/assets/img/trio-small.jpg' | relative_url }}"
+         srcset="{{ '/assets/img/trio-small.jpg' | relative_url }} 900w,
+                 {{ '/assets/img/trio.jpg' | relative_url }} 1600w"
+         sizes="(max-width: 36rem) 90vw, 34rem"
+         width="900" height="593"
+         alt="Miriam Stewart-Kroeker performing in a trio">
+    <figcaption>
+      Recording made at the Banff Centre for the Arts in March 2013 with the
+      Schweigen Trio: Brahms Piano Trio No.2 in C major, Op.87
+    </figcaption>
+  </figure>
+
+  {%- comment -%}
+    TODO: the original page embedded a SoundCloud player here. Wix stores the
+    track URL in its own database rather than in the page source, so it could
+    not be recovered by copying the page. Paste the track or playlist URL into
+    "soundcloud" in _config.yml (or delete this block) and the player appears.
+  {%- endcomment -%}
+  {%- if site.soundcloud %}
+  <div class="embed">
+    <iframe height="166" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
+            title="SoundCloud player"
+            src="https://w.soundcloud.com/player/?url={{ site.soundcloud | url_encode }}&amp;color=%234c8c99&amp;inverse=true&amp;auto_play=false&amp;show_user=true"></iframe>
+  </div>
+  {%- endif %}
+</div>

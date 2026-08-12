@@ -1,0 +1,24 @@
+{%- assign e = include.event -%}
+<li class="event" data-when="{{ e.when | date: '%Y-%m-%dT%H:%M:%S%:z' }}">
+  <div class="event-when">
+    <time datetime="{{ e.when | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ e.when | date: "%a, %b %-d, %Y" }}</time>
+    <span class="event-time">{{ e.when | date: "%-I:%M %p" }}</span>
+  </div>
+  <div class="event-what">
+    <h3 class="event-title">{{ e.title }}</h3>
+    {%- if e.venue %}
+    <p class="event-venue">{{ e.venue }}</p>
+    {%- else %}
+    <p class="event-venue">Location to be announced</p>
+    {%- endif %}
+    {%- if e.address %}
+    <p class="event-address">{{ e.address }}</p>
+    {%- endif %}
+    {%- if e.details %}
+    <p class="event-details">{{ e.details | strip }}</p>
+    {%- endif %}
+    {%- if e.tickets %}
+    <p class="event-tickets"><a href="{{ e.tickets }}" rel="noopener">Tickets</a></p>
+    {%- endif %}
+  </div>
+</li>

@@ -1,0 +1,93 @@
+# ---------------------------------------------------------------------------
+# CONCERT CALENDAR
+#
+# This is the only file you need to edit to update the calendar.
+# Each concert starts with a "- " and has these fields:
+#
+#   when:     REQUIRED. "YYYY-MM-DD HH:MM" in 24-hour time, always in quotes.
+#             7:30 PM is 19:30.  2:00 PM is 14:00.  Noon is 12:00.
+#   title:    REQUIRED. The orchestra, ensemble or concert name.
+#   venue:    Optional. Leave out entirely if the venue is not settled yet.
+#   address:  Optional.
+#   details:  Optional. Conductor, soloists, repertoire. Use the "|" style
+#             shown below to keep your line breaks.
+#   tickets:  Optional. A full https:// link. Adds a TICKETS button.
+#
+# Order does not matter — the site sorts by date. Concerts whose date has
+# passed move themselves into "Past performances" automatically; delete them
+# whenever you like.
+# ---------------------------------------------------------------------------
+
+- when: "2026-09-16 12:00"
+  title: Andromeda Trio + Friends
+  venue: University of Waterloo (Conrad Grebel)
+  address: 140 Westmount Rd N, Waterloo, ON N2L 3G6, Canada
+  details: >-
+    In preparation for our first album recording, we'll be presenting works by
+    composer, Karen Sunabacka, at this noon hour concert at the University of
+    Waterloo (Conrad Grebel University College). Joined by friends Sharon Lee,
+    violin & Rebecca Diderrich, viola.
+
+- when: "2026-09-20 14:00"
+  title: Andromeda Trio @ Central
+  venue: Central Presbyterian Church (Hamilton)
+  address: Charlton Ave W, Hamilton, ON L8P 2C8, Canada
+  details: >-
+    In preparation for our first album recording, we'll be presenting works by
+    composer, Karen Sunabacka.
+
+- when: "2026-09-26 19:30"
+  title: Kitchener-Waterloo Symphony
+  venue: Centre in the Square (Kitchener)
+  address: 101 Queen St N, Kitchener, ON N2H 6P7, Canada
+  details: |
+    Andrei Feher, conductor
+    Works by Tabakova, Dvořák & Beethoven
+
+- when: "2026-10-03 19:30"
+  title: Hamilton Philharmonic Orchestra
+  venue: FirstOntario Concert Hall (Hamilton)
+  address: 1 Summers Ln, Hamilton, ON L8P 4Y2, Canada
+  details: |
+    James Kahane, conductor / Jessica Linnebach, violin
+    Works by Berlioz, Chausson, Purich & Beethoven
+
+- when: "2026-10-04 16:00"
+  title: Spiritus Ensemble
+  venue: St John the Evangelist (Kitchener)
+  address: 23 Water St N, Kitchener, ON N2H 5A4, Canada
+  details: |
+    Bach Cantata 69a / Lobe den Herrn, meine Seele
+
+- when: "2026-10-04 19:00"
+  title: Andromeda Trio @ KWCMS
+  details: |
+    Mozart: Piano Trio No.5 in C Major, K.548
+    Shostakovich: Piano Trio No.1 in C minor, Op.8
+    Brahms: Piano Trio No.1 in B Major, Op.8
+
+    Marcus Scholtes, violin / Miriam Stewart-Kroeker, cello / Benjamin Smith, piano
+
+- when: "2026-10-16 19:30"
+  title: Kitchener-Waterloo Symphony
+  venue: Knox Presbyterian Church (Waterloo)
+  address: 50 Erb St. W, Waterloo, ON N2L 1T1, Canada
+  details: |
+    Léa Moisan-Perrier, conductor
+    Works by Maier, Doolittle, Montgomery & Mozart
+
+- when: "2026-10-17 19:30"
+  title: Kitchener-Waterloo Symphony
+  venue: Central Presbyterian Church (Cambridge)
+  address: 7 Queens Square, Cambridge, ON N1S 1H4, Canada
+  details: |
+    Léa Moisan-Perrier, conductor
+    Works by Maier, Doolittle, Montgomery & Mozart
+
+- when: "2026-10-18 14:30"
+  title: Kitchener-Waterloo Symphony
+  venue: Harcourt Memorial Church (Guelph)
+  address: 87 Dean Ave, Guelph, ON N1G 1L3, Canada
+  details: |
+    Léa Moisan-Perrier, conductor
+    Works by Maier, Doolittle, Montgomery & Mozart

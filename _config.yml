@@ -1,0 +1,34 @@
+title: Miriam Stewart-Kroeker
+tagline: cellist
+description: >-
+  Miriam Stewart-Kroeker is a versatile cellist based in Kitchener-Waterloo,
+  Ontario. She is a tenured member of the Kitchener-Waterloo Symphony and a
+  founder of the Andromeda Piano Trio.
+url: https://www.miriamstewart-kroeker.com
+
+# Where the CONTACT page's email link points.
+email: REPLACE_ME@example.com
+
+# Dates in _data/events.yml are interpreted in this timezone.
+timezone: America/Toronto
+
+nav:
+  - title: HOME
+    url: /
+  - title: BIO
+    url: /bio/
+  - title: WATCH & LISTEN
+    url: /watch-listen/
+  - title: CALENDAR
+    url: /calendar/
+  - title: CONTACT
+    url: /contact/
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

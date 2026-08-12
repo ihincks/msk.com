@@ -1,0 +1,43 @@
+---
+layout: default
+title: Calendar
+permalink: /calendar/
+description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeker.
+---
+
+{%- comment -%}
+  Events are split into upcoming/past here at build time, so the HTML is
+  correct for search engines and for visitors without JavaScript.
+  assets/js/calendar.js then re-checks against the visitor's clock and moves
+  any concert that has passed since the last build.
+{%- endcomment -%}
+
+{%- assign nowstr = site.time | date: "%Y-%m-%d %H:%M" -%}
+{%- assign events = site.data.events | sort: "when" -%}
+{%- assign upcoming = events | where_exp: "e", "e.when >= nowstr" -%}
+{%- assign past = events | where_exp: "e", "e.when < nowstr" | reverse -%}
+
+<section class="calendar-section" id="upcoming" {% if upcoming.size == 0 %}hidden{% endif %}>
+  <h2>Upcoming</h2>
+  <ul class="event-list">
+    {%- for e in upcoming %}
+    {%- include event.html event=e %}
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="calendar-section" id="no-events" {% if upcoming.size > 0 %}hidden{% endif %}>
+  <h2>Upcoming</h2>
+  <p>No concerts are on the calendar just now — please check back soon.</p>
+</section>
+
+<details class="calendar-section past-events" id="past" {% if past.size == 0 %}hidden{% endif %}>
+  <summary>Past performances</summary>
+  <ul class="event-list">
+    {%- for e in past %}
+    {%- include event.html event=e %}
+    {%- endfor %}
+  </ul>
+</details>
+
+<script src="{{ '/assets/js/calendar.js' | relative_url }}"></script>
