@@ -221,27 +221,24 @@ h2 {
   white-space: pre-line;
   max-width: var(--measure);
 }
-/* Deliberately quiet: a small link, not a button. The concert details are the
-   point of the listing; this is a convenience underneath them. */
-.event-actions {
-  margin: 0.7rem 0 0;
-  font-size: 0.85rem;
-}
-.event-actions a {
-  color: var(--muted);
-  text-decoration: none;
-  border-bottom: 1px solid #444;
-}
-.event-actions a:hover,
-.event-actions a:focus-visible {
-  color: var(--fg);
-  border-bottom-color: var(--fg);
-}
-
+/* Subscribe icons for the whole season. Quiet by default so they don't compete
+   with the concert listings themselves. */
 .calendar-feed {
-  margin: -0.5rem 0 2rem;
-  font-size: 0.85rem;
+  margin: -0.5rem 0 1.75rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
 }
+.calendar-feed a {
+  color: var(--muted);
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 3px;
+}
+.calendar-feed a:hover,
+.calendar-feed a:focus-visible { color: var(--fg); }
+
+.icon { display: block; }
 
 @media (max-width: 40rem) {
   .event { grid-template-columns: 1fr; gap: 0.5rem; }

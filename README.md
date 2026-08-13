@@ -45,10 +45,10 @@ Concerts move themselves from **Upcoming** to **Past performances** once their
 date passes, so nothing breaks if you don't get around to tidying up. Delete old
 entries whenever you feel like it.
 
-Each upcoming concert also gets an **Add to Google Calendar** link, and the whole
-season is published as a calendar feed at `/concerts.ics` for people using Apple
-Calendar or Outlook. Both come from `events.yml` automatically — there's nothing
-extra to update.
+Two small icons at the top of the calendar let visitors **subscribe** to the whole
+season — one for Google Calendar, one for Apple Calendar, iPhones and Outlook.
+Because they subscribe rather than import, concerts you add later turn up in their
+calendars on their own. Both come from `events.yml` automatically.
 
 ### If something goes wrong
 
@@ -111,14 +111,15 @@ re-checks each concert against the visitor's own clock and moves anything that
 has finished since the last build. It's a correction, not the thing that makes
 the concerts appear.
 
-The per-concert calendar links are plain Google Calendar URLs built at build time.
-Downloading an `.ics` file was tried first and abandoned: most people read their
-calendar in a browser tab, where a downloaded file is a dead end that needs a
-manual import. A link opens whichever calendar they're signed into with the
-concert already filled in, and works with JavaScript switched off.
+`concerts.ics` is that same data as an iCalendar feed. The two subscribe icons
+both point at it: Google takes the feed URL as a `cid` parameter, and Apple
+Calendar, iOS and Outlook all respond to the `webcal://` scheme, which is the same
+file under a different protocol — that's what makes it work by tapping on a phone.
 
-`concerts.ics` covers the people a Google link doesn't — Apple Calendar, Outlook,
-or anyone who wants to subscribe to the whole season at once.
+Per-concert calendar links were tried and dropped. Downloading a single `.ics`
+assumes a desktop calendar app, which is a dead end for the many people who read
+their calendar in a browser tab, and subscribing to the season is more useful than
+adding one date anyway.
 
 The page also emits schema.org `MusicEvent` data for each upcoming concert, which
 is what lets Google show your dates and venues directly in search results.

@@ -17,27 +17,5 @@
     {%- if e.details %}
     <p class="event-details">{{ e.details | strip }}</p>
     {%- endif %}
-    {%- comment -%}
-      Nothing to add to a calendar for a concert that has already happened, so
-      the link is skipped in the "Past performances" archive.
-
-      A link into Google Calendar rather than an .ics download: most people read
-      their calendar in a browser tab, where a downloaded file is a dead end
-      needing a manual import. This opens whichever calendar they are signed
-      into with the concert already filled in, and needs no JavaScript.
-
-      `ctz` carries the timezone so the times can stay local -- which is just as
-      well, since Liquid cannot convert to UTC. Anyone on Apple Calendar or
-      Outlook wants the whole-season feed linked at the top of the page.
-    {%- endcomment -%}
-    {%- unless include.archived %}
-    {%- capture gcal_location -%}
-    {%- if e.venue %}{{ e.venue }}{% if e.address %}, {{ e.address }}{% endif %}{% endif -%}
-    {%- endcapture -%}
-    <p class="event-actions">
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ e.title | url_encode }}&amp;dates={{ e.when | date: '%Y%m%dT%H%M%S' }}/{{ e.when | date: '%s' | plus: 7200 | date: '%Y%m%dT%H%M%S' }}&amp;ctz={{ site.timezone | url_encode }}{% if gcal_location != '' %}&amp;location={{ gcal_location | strip | url_encode }}{% endif %}{% if e.details %}&amp;details={{ e.details | strip | url_encode }}{% endif %}"
-         target="_blank" rel="noopener">Add to Google Calendar</a>
-    </p>
-    {%- endunless %}
   </div>
 </li>

@@ -19,8 +19,31 @@ description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeke
 
 <section class="calendar-section" id="upcoming" {% if upcoming.size == 0 %}hidden{% endif %}>
   <h2>Upcoming</h2>
+
+  {%- comment -%}
+    Subscribe links for the whole season rather than per concert. Subscribing
+    beats importing: concerts added to events.yml later turn up in people's
+    calendars on their own.
+
+    Google takes a feed URL via `cid`. Apple Calendar, iOS and Outlook all
+    respond to the webcal:// scheme, which is the same file under a different
+    protocol -- that is what makes this work by tapping on an iPhone.
+  {%- endcomment -%}
+  {%- assign feed_https = '/concerts.ics' | absolute_url -%}
+  {%- assign feed_webcal = feed_https | replace: 'https://', 'webcal://' -%}
+
   <p class="calendar-feed">
-    <a href="{{ '/concerts.ics' | relative_url }}">Add all upcoming concerts to your calendar</a>
+    <a href="{{ feed_webcal }}"
+       title="Subscribe in Apple Calendar, Outlook or your phone"
+       aria-label="Subscribe to the concert calendar in Apple Calendar, Outlook or your phone">
+      {%- include icon-calendar.html -%}
+    </a>
+    <a href="https://calendar.google.com/calendar/render?cid={{ feed_webcal | url_encode }}"
+       target="_blank" rel="noopener"
+       title="Subscribe in Google Calendar"
+       aria-label="Subscribe to the concert calendar in Google Calendar">
+      {%- include icon-google.html -%}
+    </a>
   </p>
   <ul class="event-list">
     {%- for e in upcoming %}
@@ -38,7 +61,7 @@ description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeke
   <summary>Past performances</summary>
   <ul class="event-list">
     {%- for e in past %}
-    {%- include event.html event=e archived=true %}
+    {%- include event.html event=e %}
     {%- endfor %}
   </ul>
 </details>
