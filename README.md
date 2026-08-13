@@ -20,7 +20,7 @@ need to touch HTML.
      details: |
        Andrei Feher, conductor
        Works by Tabakova, Dvořák & Beethoven
-     tickets: https://www.kwsymphony.ca/tickets/
+       Tickets at the KWS box office
    ```
 
 4. Click **Commit changes**. The site rebuilds itself and is live in about a
@@ -38,14 +38,17 @@ need to touch HTML.
 - For multi-line `details`, keep the `|` and indent the text beneath it.
 - Leave `venue` out entirely if it isn't settled — the page will say
   "Location to be announced".
+- Ticket information, if there is any, just goes in `details` as ordinary
+  prose. There's no separate ticket field.
 
 Concerts move themselves from **Upcoming** to **Past performances** once their
 date passes, so nothing breaks if you don't get around to tidying up. Delete old
 entries whenever you feel like it.
 
-Each upcoming concert also gets an **Add to calendar** button, and the whole
-season is published as a calendar feed at `/concerts.ics`. Both come from
-`events.yml` automatically — there's nothing extra to update.
+Each upcoming concert also gets an **Add to Google Calendar** link, and the whole
+season is published as a calendar feed at `/concerts.ics` for people using Apple
+Calendar or Outlook. Both come from `events.yml` automatically — there's nothing
+extra to update.
 
 ### If something goes wrong
 
@@ -108,10 +111,14 @@ re-checks each concert against the visitor's own clock and moves anything that
 has finished since the last build. It's a correction, not the thing that makes
 the concerts appear.
 
-`concerts.ics` is generated from the same data and is the single source of truth
-for calendar exports — the per-concert **Add to calendar** buttons pull one event
-back out of that file rather than rebuilding the calendar format in JavaScript,
-so the escaping and timezone rules exist in exactly one place.
+The per-concert calendar links are plain Google Calendar URLs built at build time.
+Downloading an `.ics` file was tried first and abandoned: most people read their
+calendar in a browser tab, where a downloaded file is a dead end that needs a
+manual import. A link opens whichever calendar they're signed into with the
+concert already filled in, and works with JavaScript switched off.
+
+`concerts.ics` covers the people a Google link doesn't — Apple Calendar, Outlook,
+or anyone who wants to subscribe to the whole season at once.
 
 The page also emits schema.org `MusicEvent` data for each upcoming concert, which
 is what lets Google show your dates and venues directly in search results.

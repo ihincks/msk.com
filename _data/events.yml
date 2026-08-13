@@ -9,9 +9,9 @@
 #   title:    REQUIRED. The orchestra, ensemble or concert name.
 #   venue:    Optional. Leave out entirely if the venue is not settled yet.
 #   address:  Optional.
-#   details:  Optional. Conductor, soloists, repertoire. Use the "|" style
-#             shown below to keep your line breaks.
-#   tickets:  Optional. A full https:// link. Adds a TICKETS button.
+#   details:  Optional. Conductor, soloists, repertoire, and ticket information
+#             if there is any. Use the "|" style shown below to keep your line
+#             breaks.
 #
 # Order does not matter — the site sorts by date. Concerts whose date has
 # passed move themselves into "Past performances" automatically; delete them

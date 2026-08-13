@@ -38,7 +38,7 @@ description: Upcoming concerts and performances by cellist Miriam Stewart-Kroeke
   <summary>Past performances</summary>
   <ul class="event-list">
     {%- for e in past %}
-    {%- include event.html event=e %}
+    {%- include event.html event=e archived=true %}
     {%- endfor %}
   </ul>
 </details>
