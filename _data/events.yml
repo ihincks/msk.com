@@ -91,3 +91,25 @@
   details: |
     Léa Moisan-Perrier, conductor
     Works by Maier, Doolittle, Montgomery & Mozart
+
+- when: "2026-12-12 19:30"
+  title: Grand Philharmonic Choir + KWS
+  venue: Centre in the Square (Kitchener)
+  address: 101 Queen St N, Kitchener, ON N2H 6P7, Canada
+  details: |
+    Present Handel's Messiah
+
+- when: "2026-12-16 19:00"
+  title: Penderecki Quartet @ KWCMS
+  venue: Erb Street Mennonite Church (Waterloo)
+  address: 131 Erb St. W, Waterloo, ON N2L 1T7, Canada
+  details: |
+    Beethoven's Birthday concert
+    Jerzy Kaplanek & Jeremy Bell, violin / Christine Vlajk, viola / Katie Schlaikjer & Miriam Stewart-Kroeker, cello
+
+- when: "2026-12-19 19:30"
+  title: Kitchener-Waterloo Symphony
+  venue: Centre in the Square (Kitchener)
+  address: 101 Queen St N, Kitchener, ON N2H 6P7, Canada
+  details: |
+    Presents Yuletide Pops
